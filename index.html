@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NexBuild | Smart Construction & Sustainable Buildings</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,600&family=Outfit:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#080d0a;--ink-mid:#121f16;--sage:#2a5c3e;--sage-br:#3d8c5c;
+  --sage-pale:#e3efe9;--sage-ultra:#f0f7f3;--amber:#b86b1a;--amber-pale:#fdf1e5;
+  --cream:#f6f3ec;--white:#fff;--g100:#f2f0ea;--g200:#e4e1d8;--g400:#9a9488;
+  --g600:#5a5650;--text:#080d0a;--text-m:#36453c;--text-s:#657060;
+  --border:rgba(42,92,62,.13);
+  --fd:'Cormorant Garamond',Georgia,serif;--fb:'Outfit',system-ui,sans-serif;--fm:'JetBrains Mono',monospace;
+  --rsm:8px;--rmd:14px;--rlg:20px;--rxl:28px;
+  --sh-sm:0 1px 6px rgba(8,13,10,.07);--sh-md:0 6px 24px rgba(8,13,10,.11);--sh-lg:0 20px 60px rgba(8,13,10,.15);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:var(--fb);background:var(--cream);color:var(--text);line-height:1.7;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{text-decoration:none}
+
+/* PROGRESS */
+#rp{position:fixed;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--amber),var(--sage-br),var(--amber));z-index:9999;width:0;transition:width .08s linear}
+
+/* NAV */
+nav{position:fixed;top:3px;left:0;right:0;z-index:1000;background:rgba(14,26,18,.97);backdrop-filter:blur(16px);display:flex;align-items:center;justify-content:space-between;padding:0 2.5rem;height:62px;border-bottom:1px solid rgba(255,255,255,.06)}
+.nav-brand{display:flex;align-items:center;gap:10px}
+.nav-mark{width:32px;height:32px;border-radius:8px;background:linear-gradient(145deg,var(--sage-br),var(--ink-mid));display:flex;align-items:center;justify-content:center;font-family:var(--fm);font-size:.68rem;font-weight:700;color:#fff;letter-spacing:.02em;border:1px solid rgba(255,255,255,.1)}
+.nav-name{font-family:var(--fm);font-size:1rem;color:#fff;letter-spacing:-.03em}
+.nav-name span{color:var(--sage-br)}
+.nav-links{display:flex;list-style:none;gap:2px}
+.nav-links a{color:rgba(255,255,255,.65);font-size:.78rem;font-weight:500;letter-spacing:.05em;text-transform:uppercase;padding:7px 12px;border-radius:6px;transition:all .18s}
+.nav-links a:hover{color:#fff;background:rgba(255,255,255,.07)}
+.ham{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px}
+.ham span{display:block;width:22px;height:2px;background:rgba(255,255,255,.7);border-radius:2px;transition:.3s}
+.mob-nav{display:none;position:fixed;top:65px;left:0;right:0;background:rgba(14,26,18,.98);flex-direction:column;gap:2px;padding:1rem 1.5rem;z-index:999;border-bottom:1px solid rgba(255,255,255,.06)}
+.mob-nav.open{display:flex}
+.mob-nav a{color:rgba(255,255,255,.7);font-size:.9rem;padding:10px 12px;border-radius:8px;transition:.2s}
+.mob-nav a:hover{background:rgba(255,255,255,.06);color:#fff}
+
+/* LAYOUT */
+section{padding:100px 2rem 80px}
+.wrap{max-width:1120px;margin:0 auto}
+.eyebrow{font-family:var(--fm);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--sage-br);display:flex;align-items:center;gap:10px;margin-bottom:.75rem}
+.eyebrow::before{content:'';width:24px;height:1px;background:var(--sage-br);flex-shrink:0}
+h2.sh{font-family:var(--fd);font-size:clamp(2.2rem,4.5vw,3.6rem);line-height:1.1;color:var(--text);margin-bottom:1rem;font-weight:700}
+.lead{font-size:1.05rem;color:var(--text-s);max-width:600px;line-height:1.8;margin-bottom:3rem}
+
+/* REVEAL */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .65s ease,transform .65s ease}
+.rv.vis{opacity:1;transform:translateY(0)}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+
+/* ── HERO ── */
+#hero{min-height:100vh;padding:130px 2rem 80px;background:var(--ink);position:relative;overflow:hidden;display:flex;align-items:center}
+.hero-bg-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(82,160,119,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(82,160,119,.06) 1px,transparent 1px);background-size:64px 64px;opacity:.5;pointer-events:none}
+.hero-glow{position:absolute;border-radius:50%;pointer-events:none;filter:blur(80px)}
+.hg1{width:700px;height:700px;top:-200px;right:-200px;background:radial-gradient(circle,rgba(82,160,119,.15),transparent 70%)}
+.hg2{width:450px;height:450px;bottom:-100px;left:0;background:radial-gradient(circle,rgba(200,134,26,.08),transparent 70%)}
+.hero-inner{max-width:1120px;margin:0 auto;position:relative;z-index:2}
+.hero-chip{display:inline-flex;align-items:center;gap:8px;background:rgba(61,140,92,.1);border:1px solid rgba(61,140,92,.22);border-radius:50px;padding:6px 18px 6px 8px;font-family:var(--fm);font-size:.7rem;letter-spacing:.14em;color:var(--sage-br);text-transform:uppercase;margin-bottom:2rem}
+.chip-dot{width:6px;height:6px;border-radius:50%;background:var(--sage-br);animation:blink 2s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.hero-h{font-family:var(--fd);font-size:clamp(3.2rem,8vw,7rem);line-height:1.02;color:#fff;margin-bottom:1.5rem;max-width:900px;font-weight:700;letter-spacing:-.01em}
+.hero-h .ac{color:var(--sage-br);font-style:italic}
+.hero-h .ln2{display:block;color:rgba(255,255,255,.4);font-size:.68em;font-weight:700;margin-top:.15em}
+.hero-sub{font-size:1.1rem;color:rgba(255,255,255,.5);max-width:520px;line-height:1.8;margin-bottom:2.5rem}
+.hero-acts{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:4rem}
+.btn-m{background:var(--sage-br);color:var(--ink);padding:13px 28px;border-radius:10px;font-weight:600;font-size:.92rem;transition:all .2s;border:none;cursor:pointer}
+.btn-m:hover{background:#65b98a;transform:translateY(-2px)}
+.btn-g{border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.75);padding:13px 28px;border-radius:10px;font-weight:500;font-size:.92rem;transition:all .2s;background:transparent;cursor:pointer}
+.btn-g:hover{border-color:var(--sage-br);color:var(--sage-br)}
+.hero-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,.07);border-radius:14px;overflow:hidden;max-width:600px}
+.metric{background:rgba(255,255,255,.04);padding:1.5rem;text-align:center}
+.metric-n{font-family:var(--fd);font-size:2.2rem;color:var(--sage-br);line-height:1;margin-bottom:4px;font-weight:700}
+.metric-l{font-size:.72rem;color:rgba(255,255,255,.35);text-transform:uppercase;letter-spacing:.1em;line-height:1.4}
+
+/* ── ABOUT ── */
+#about{background:var(--white)}
+.about-wrap{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.about-vis{position:relative}
+.about-img{border-radius:var(--rlg);overflow:hidden;box-shadow:var(--sh-lg);aspect-ratio:4/3}
+.about-img img{width:100%;height:100%;object-fit:cover}
+.about-float{position:absolute;bottom:-24px;right:-24px;background:var(--ink);color:#fff;padding:1.25rem 1.5rem;border-radius:14px;font-family:var(--fm);font-size:.78rem;line-height:1.5;box-shadow:var(--sh-lg);text-align:center}
+.about-float strong{color:var(--sage-br);display:block;font-size:1.4rem}
+.about-text p{color:var(--text-m);margin-bottom:1.2rem;line-height:1.85;font-size:.97rem}
+.pillars{display:flex;flex-direction:column;gap:8px;margin-top:1.5rem}
+.pillar{display:flex;gap:12px;align-items:flex-start;background:var(--sage-ultra);border-radius:10px;padding:12px 16px;border-left:3px solid var(--sage-br);font-size:.9rem;color:var(--text-m)}
+
+/* ── SMART CONSTRUCTION — ACCORDION ── */
+#smart{background:var(--g100)}
+.tech-layout{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start}
+.tech-acc{display:flex;flex-direction:column;gap:4px}
+.acc-item{background:var(--white);border-radius:var(--rmd);border:1px solid var(--border);overflow:hidden;transition:box-shadow .2s}
+.acc-item.open{box-shadow:var(--sh-md)}
+.acc-hd{display:flex;align-items:center;gap:14px;padding:1.1rem 1.25rem;cursor:pointer;user-select:none}
+.acc-ico{width:38px;height:38px;border-radius:10px;flex-shrink:0;background:var(--sage-pale);display:flex;align-items:center;justify-content:center;font-size:1.1rem;transition:background .2s}
+.acc-item.open .acc-ico{background:var(--sage-br)}
+.acc-ht{flex:1}
+.acc-ht strong{display:block;font-size:.97rem;color:var(--text);font-weight:600;letter-spacing:-.01em}
+.acc-ht span{font-size:.78rem;color:var(--text-s)}
+.acc-arr{width:20px;height:20px;border-radius:50%;background:var(--sage-pale);display:flex;align-items:center;justify-content:center;font-size:.7rem;color:var(--sage);transition:transform .3s,background .2s;flex-shrink:0}
+.acc-item.open .acc-arr{transform:rotate(180deg);background:var(--sage-br);color:#fff}
+.acc-body{max-height:0;overflow:hidden;transition:max-height .4s cubic-bezier(.4,0,.2,1),padding .3s;padding:0 1.25rem}
+.acc-body.open{max-height:400px;padding:0 1.25rem 1.25rem}
+.acc-body p{font-size:.88rem;color:var(--text-m);line-height:1.8;margin-bottom:.7rem}
+.acc-body p:last-child{margin-bottom:0}
+.tech-vis{position:sticky;top:90px}
+.tech-frame{border-radius:var(--rlg);overflow:hidden;aspect-ratio:4/3;box-shadow:var(--sh-lg);background:var(--ink)}
+.tech-frame img{width:100%;height:100%;object-fit:cover;transition:opacity .35s ease}
+.tech-cap{margin-top:1rem;padding:.75rem 1rem;background:var(--white);border-radius:10px;border:1px solid var(--border);font-size:.82rem;color:var(--text-s);line-height:1.5}
+.tech-cap strong{color:var(--text);display:block;margin-bottom:2px}
+
+/* ── SUSTAINABILITY ── */
+#sustainable{background:var(--ink);position:relative;overflow:hidden}
+#sustainable::before{content:'';position:absolute;top:-200px;right:-200px;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(82,160,119,.1),transparent 70%);pointer-events:none}
+#sustainable .eyebrow{color:var(--sage-br)}
+#sustainable h2.sh{color:#fff}
+#sustainable .lead{color:rgba(255,255,255,.5)}
+.s-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,.07);border-radius:22px;overflow:hidden}
+.s-card{background:rgba(14,26,18,.85);padding:1.85rem;transition:all .25s;position:relative}
+.s-card:hover{background:rgba(255,255,255,.07);border-color:rgba(82,160,119,.2);transform:translateY(-3px)}
+.s-num{font-family:var(--fm);font-size:.68rem;letter-spacing:.2em;color:var(--sage-br);opacity:.6;margin-bottom:1rem;display:block}
+.s-card h3{font-family:var(--fd);font-size:1.2rem;color:#fff;margin-bottom:.6rem;font-weight:700}
+.s-card p{font-size:.85rem;color:rgba(255,255,255,.48);line-height:1.8}
+.s-stat{margin-top:1.25rem;padding:.75rem;background:rgba(82,160,119,.1);border-radius:8px;font-family:var(--fm);font-size:.72rem;color:var(--sage-br);line-height:1.5}
+
+/* ── RATING TOOLS ── */
+#rating{background:var(--white)}
+.rating-layout{display:grid;grid-template-columns:260px 1fr;gap:2.5rem;align-items:start}
+.rating-nav{display:flex;flex-direction:column;gap:4px;position:sticky;top:90px}
+.r-btn{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:10px;cursor:pointer;transition:all .2s;border:1px solid transparent;background:transparent;text-align:left;width:100%}
+.r-btn:hover{background:var(--sage-ultra);border-color:var(--border)}
+.r-btn.active{background:var(--ink);border-color:var(--ink)}
+.r-btn.active .r-ico{background:rgba(82,160,119,.2);color:var(--sage-br)}
+.r-btn.active .r-lbl{color:#fff}
+.r-btn.active .r-sub{color:rgba(255,255,255,.4)}
+.r-ico{width:36px;height:36px;border-radius:8px;background:var(--sage-pale);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;transition:all .2s}
+.r-lbl{font-size:.88rem;font-weight:600;color:var(--text);line-height:1;margin-bottom:2px;display:block}
+.r-sub{font-size:.72rem;color:var(--text-s)}
+.r-panel{display:none}
+.r-panel.active{display:block}
+.r-panel-img{width:100%;border-radius:var(--rlg);aspect-ratio:16/9;overflow:hidden;margin-bottom:1.75rem;box-shadow:var(--sh-md)}
+.r-panel-img img{width:100%;height:100%;object-fit:cover}
+.r-panel h3{font-family:var(--fd);font-size:1.7rem;margin-bottom:.75rem;font-weight:700}
+.r-panel p{font-size:.93rem;color:var(--text-m);line-height:1.85;margin-bottom:.9rem}
+.r-stats{display:flex;gap:1.5rem;margin-top:1.5rem;flex-wrap:wrap}
+.r-stat{background:var(--sage-ultra);border-radius:10px;padding:1rem 1.25rem;min-width:100px}
+.r-stat-n{font-family:var(--fm);font-size:1.5rem;color:var(--sage);font-weight:600;line-height:1}
+.r-stat-l{font-size:.72rem;color:var(--text-s);text-transform:uppercase;letter-spacing:.08em;margin-top:4px}
+
+/* ── CASE STUDIES ── */
+#cases{background:var(--g100)}
+.cases-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+.case-card{background:var(--white);border-radius:var(--rlg);overflow:hidden;box-shadow:var(--sh-sm);border:1px solid var(--border);transition:box-shadow .3s}
+.case-card:hover{box-shadow:var(--sh-md)}
+.case-bar{display:grid;grid-template-columns:1fr 1fr}
+.case-lbl{font-family:var(--fm);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;padding:6px 12px;font-weight:600}
+.case-lbl.bef{background:#2a1f10;color:#c8a96a}
+.case-lbl.aft{background:var(--ink);color:var(--sage-br)}
+.case-imgs{display:grid;grid-template-columns:1fr 1fr;height:170px}
+.case-half{position:relative;overflow:hidden}
+.case-half img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.case-card:hover .case-half img{transform:scale(1.05)}
+.img-bef{filter:sepia(40%) grayscale(50%) brightness(.8)}
+.case-body{padding:1.5rem}
+.case-tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:.9rem}
+.ctag{font-size:.68rem;font-family:var(--fm);letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:50px;font-weight:600}
+.ctag.g{background:var(--sage-pale);color:var(--sage)}
+.ctag.b{background:#e0f0f7;color:#1a6a8a}
+.ctag.a{background:var(--amber-pale);color:var(--amber)}
+.case-body h3{font-family:var(--fd);font-size:1.15rem;margin-bottom:.65rem;line-height:1.35;font-weight:700}
+.case-body p{font-size:.87rem;color:var(--text-m);line-height:1.78}
+.case-res{margin-top:1.1rem;padding:.85rem 1rem;background:var(--sage-ultra);border-radius:10px;border-left:3px solid var(--sage-br)}
+.case-res-lbl{font-family:var(--fm);font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;color:var(--sage);font-weight:600;margin-bottom:4px}
+.case-res p{font-size:.83rem;color:var(--ink);margin:0;line-height:1.6}
+
+/* ── NEWS INTERACTIVE ── */
+#news{background:var(--white)}
+.news-layout{display:grid;grid-template-columns:1fr 380px;gap:2.5rem;align-items:start}
+.news-feat{border-radius:var(--rxl);overflow:hidden;box-shadow:var(--sh-lg);position:relative;aspect-ratio:3/2;background:var(--ink);transition:box-shadow .3s}
+.news-feat:hover{box-shadow:0 24px 60px rgba(14,26,18,.22)}
+.nf-img{width:100%;height:100%;object-fit:cover;transition:transform .5s,opacity .35s ease}
+.news-feat:hover .nf-img{transform:scale(1.03)}
+.nf-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(14,26,18,.92) 0%,rgba(14,26,18,.3) 50%,transparent 100%)}
+.nf-body{position:absolute;bottom:0;left:0;right:0;padding:2rem}
+.nf-chip{display:inline-block;background:var(--sage-br);color:var(--ink);font-family:var(--fm);font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;padding:4px 12px;border-radius:50px;font-weight:600;margin-bottom:.75rem}
+.nf-body h3{font-family:var(--fd);font-size:1.5rem;color:#fff;line-height:1.25;margin-bottom:.5rem;font-weight:700}
+.nf-body p{font-size:.88rem;color:rgba(255,255,255,.65);line-height:1.7;margin-bottom:1rem}
+.nf-date{font-family:var(--fm);font-size:.7rem;color:rgba(255,255,255,.35);letter-spacing:.1em}
+.news-sidebar{display:flex;flex-direction:column;gap:0}
+.news-item{padding:1.1rem 1rem;border-radius:10px;border:1px solid transparent;cursor:pointer;transition:all .22s;position:relative;margin-bottom:4px}
+.news-item:hover{background:var(--sage-ultra);border-color:var(--border)}
+.news-item.active{background:var(--ink);border-color:var(--ink);padding:1.2rem 1.1rem;box-shadow:var(--sh-md)}
+.ni-cat{font-family:var(--fm);font-size:.63rem;letter-spacing:.1em;text-transform:uppercase;color:var(--sage);font-weight:600;margin-bottom:4px}
+.news-item.active .ni-cat{color:var(--sage-br)}
+.news-item h4{font-size:.9rem;font-weight:600;line-height:1.4;color:var(--text);margin-bottom:4px;transition:color .2s}
+.news-item.active h4{color:#fff}
+.news-item:hover h4{color:var(--sage)}
+.ni-date{font-family:var(--fm);font-size:.67rem;color:var(--text-s)}
+.news-item.active .ni-date{color:rgba(255,255,255,.35)}
+
+/* ── VIDEOS ── */
+#videos{background:var(--g100)}
+.vid-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem}
+.v-card{background:var(--white);border-radius:var(--rmd);overflow:hidden;border:1px solid var(--border);box-shadow:var(--sh-sm);transition:box-shadow .25s,transform .25s}
+.v-card:hover{box-shadow:var(--sh-md);transform:translateY(-3px)}
+.v-thumb{position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--ink);display:block}
+.v-thumb img{width:100%;height:100%;object-fit:cover;transition:transform .4s,filter .3s;filter:brightness(.8)}
+.v-card:hover .v-thumb img{transform:scale(1.04);filter:brightness(.6)}
+.v-play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;background:rgba(14,26,18,.82);display:flex;align-items:center;justify-content:center;transition:transform .2s,background .2s}
+.v-card:hover .v-play{transform:translate(-50%,-50%) scale(1.12);background:var(--sage-br)}
+.v-play svg{margin-left:3px}
+.v-badge{position:absolute;top:10px;right:10px;background:rgba(14,26,18,.75);color:rgba(255,255,255,.85);font-family:var(--fm);font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:50px;transition:background .2s}
+.v-card:hover .v-badge{background:var(--sage)}
+.v-info{padding:1.1rem 1.25rem}
+.v-info h3{font-size:.95rem;font-weight:600;line-height:1.4;margin-bottom:5px}
+.v-info p{font-size:.82rem;color:var(--text-s);line-height:1.65}
+
+/* ── QUIZ ── */
+#quiz{background:var(--sage-pale)}
+.quiz-wrap{max-width:740px;margin:0 auto;background:var(--white);border-radius:var(--rxl);padding:3rem;box-shadow:var(--sh-lg)}
+.quiz-hdr{text-align:center;margin-bottom:2.5rem}
+.quiz-hdr p{color:var(--text-s);font-size:.95rem}
+.q-text{font-size:1.08rem;font-weight:600;line-height:1.55;margin-bottom:1.25rem;color:var(--text)}
+.q-opts{display:flex;flex-direction:column;gap:8px;margin-bottom:1.25rem}
+.q-opt{display:flex;align-items:center;gap:12px;padding:13px 16px;border:1.5px solid var(--border);border-radius:10px;cursor:pointer;transition:all .18s;font-size:.91rem;background:var(--g100)}
+.q-opt:hover{border-color:var(--sage-br);background:var(--sage-ultra)}
+.q-opt.correct{border-color:var(--sage-br);background:var(--sage-pale);color:var(--ink-mid)}
+.q-opt.wrong{border-color:#e24b4a;background:#fcebeb;color:#7a1f1f}
+.q-letter{width:28px;height:28px;border-radius:50%;flex-shrink:0;background:rgba(82,160,119,.12);display:flex;align-items:center;justify-content:center;font-family:var(--fm);font-size:.72rem;font-weight:600;color:var(--sage)}
+.q-fb{display:none;padding:.9rem 1.1rem;border-radius:10px;font-size:.88rem;line-height:1.65;margin-bottom:1.25rem}
+.q-fb.show{display:block}
+.q-fb.ok{background:var(--sage-pale);color:var(--ink-mid);border:1px solid rgba(82,160,119,.25)}
+.q-fb.no{background:#fcebeb;color:#7a1f1f;border:1px solid #f7c1c1}
+.q-nav{display:flex;justify-content:space-between;align-items:center}
+.q-prog{font-family:var(--fm);font-size:.72rem;color:var(--text-s)}
+.q-next{background:var(--ink);color:#fff;border:none;padding:9px 22px;border-radius:8px;font-size:.88rem;font-weight:600;cursor:pointer;display:none;transition:background .2s}
+.q-next.show{display:block}
+.q-next:hover{background:var(--sage)}
+.q-score{display:none;text-align:center}
+.q-score.show{display:block}
+.q-score-n{font-family:var(--fd);font-size:4rem;color:var(--sage-br);line-height:1;font-weight:900}
+.q-score p{color:var(--text-s);margin-top:.5rem}
+.q-restart{margin-top:1.5rem;background:var(--sage-br);color:var(--ink);border:none;padding:12px 28px;border-radius:10px;font-size:.95rem;font-weight:700;cursor:pointer}
+.q-restart:hover{background:#65b98a}
+
+/* ── BLOG WITH CITATIONS ── */
+#insights{background:var(--white)}
+.blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+.blog-card{display:flex;flex-direction:column;border-top:2px solid var(--border);padding-top:1.5rem;padding-bottom:1.5rem;transition:border-color .2s}
+.blog-card:hover{border-top-color:var(--sage-br)}
+.b-cat{font-family:var(--fm);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--sage-br);margin-bottom:.5rem}
+.blog-card h3{font-family:var(--fd);font-size:1.1rem;line-height:1.35;margin-bottom:.6rem;font-weight:700}
+.blog-card p{font-size:.86rem;color:var(--text-m);line-height:1.75;margin-bottom:.75rem}
+.b-cite{font-size:.78rem;color:var(--text-s);background:var(--g100);border-radius:8px;padding:8px 12px;border-left:2px solid var(--sage-br);line-height:1.6;font-family:var(--fm);margin-bottom:.75rem}
+.b-cite strong{color:var(--text);font-weight:600}
+.b-meta{display:flex;align-items:center;gap:8px;font-family:var(--fm);font-size:.7rem;color:var(--text-s)}
+.b-dot{width:24px;height:24px;border-radius:50%;background:var(--sage-pale);display:flex;align-items:center;justify-content:center;font-size:.65rem;font-weight:700;color:var(--sage)}
+
+/* ── REFERENCES ── */
+#references{background:var(--g100)}
+.ref-list{list-style:none;display:flex;flex-direction:column;gap:.9rem}
+.ref-item{background:var(--white);border-radius:12px;padding:1.1rem 1.4rem;border-left:3px solid var(--sage-br);box-shadow:var(--sh-sm);font-size:.86rem;color:var(--text-m);line-height:1.75}
+.ref-item a{color:var(--sage);word-break:break-all}
+
+/* ── CONTACT ── */
+#contact{background:var(--ink)}
+#contact .eyebrow{color:var(--sage-br)}
+#contact h2.sh{color:#fff}
+#contact .lead{color:rgba(255,255,255,.5)}
+.contact-wrap{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
+.c-info h3{font-family:var(--fd);font-size:1.3rem;color:#fff;margin-bottom:.75rem;font-weight:700}
+.c-info p{color:rgba(255,255,255,.5);font-size:.93rem;line-height:1.8}
+.c-item{display:flex;gap:12px;align-items:flex-start;margin-top:1.5rem}
+.c-ico{width:38px;height:38px;border-radius:9px;flex-shrink:0;background:rgba(82,160,119,.15);display:flex;align-items:center;justify-content:center;font-size:1rem}
+.c-item strong{display:block;color:#fff;font-size:.85rem;margin-bottom:2px}
+.c-item span{color:rgba(255,255,255,.45);font-size:.83rem}
+.c-form{display:flex;flex-direction:column;gap:.9rem}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+.f-grp{display:flex;flex-direction:column;gap:5px}
+.f-grp label{font-size:.75rem;font-weight:500;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.06em}
+.f-grp input,.f-grp textarea,.f-grp select{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:9px;padding:11px 15px;color:#fff;font-size:.9rem;font-family:var(--fb);transition:border-color .2s}
+.f-grp input::placeholder,.f-grp textarea::placeholder{color:rgba(255,255,255,.22)}
+.f-grp input:focus,.f-grp textarea:focus,.f-grp select:focus{outline:none;border-color:var(--sage-br)}
+.f-grp select option{background:var(--ink-mid)}
+.f-grp textarea{resize:vertical;min-height:110px}
+.f-sub{background:var(--sage-br);color:var(--ink);border:none;padding:13px 30px;border-radius:9px;font-size:.93rem;font-weight:700;cursor:pointer;transition:all .2s;align-self:flex-start}
+.f-sub:hover{background:#65b98a;transform:translateY(-2px)}
+.f-ok{display:none;padding:.9rem 1.1rem;background:rgba(82,160,119,.12);border:1px solid rgba(82,160,119,.25);border-radius:10px;color:var(--sage-br);font-size:.88rem;text-align:center}
+.f-ok.show{display:block}
+
+/* ── FOOTER ── */
+footer{background:#07120b;padding:3rem 2rem 2rem;text-align:center}
+.f-logo{font-family:var(--fm);font-size:1.2rem;color:var(--sage-br);margin-bottom:.4rem}
+footer p{font-size:.8rem;color:rgba(255,255,255,.3);line-height:1.7}
+.f-links{display:flex;justify-content:center;gap:1.25rem;flex-wrap:wrap;margin:1rem 0}
+.f-links a{color:rgba(255,255,255,.35);font-size:.78rem;transition:color .2s}
+.f-links a:hover{color:var(--sage-br)}
+hr.fd{border:none;border-top:1px solid rgba(255,255,255,.05);margin:1.25rem 0}
+.f-credit{color:rgba(255,255,255,.5);font-size:.82rem;margin-top:.5rem}
+.f-credit strong{color:var(--sage-br)}
+
+/* ── RESPONSIVE ── */
+@media(max-width:960px){
+  .about-wrap,.tech-layout,.s-grid,.cases-grid,.news-layout,.contact-wrap{grid-template-columns:1fr}
+  .rating-layout{grid-template-columns:1fr}
+  .rating-nav{flex-direction:row;flex-wrap:wrap;position:static;gap:6px}
+  .r-btn{flex:1 1 auto;min-width:140px}
+  .s-grid{grid-template-columns:repeat(2,1fr)}
+  .tech-vis{position:static}
+  .about-float{bottom:-12px;right:0}
+}
+@media(max-width:640px){
+  section{padding:80px 1.25rem 64px}
+  .blog-grid,.vid-grid,.s-grid,.cases-grid{grid-template-columns:1fr}
+  .hero-metrics{grid-template-columns:repeat(3,1fr)}
+  nav{padding:0 1.25rem}
+  .nav-links{display:none}
+  .ham{display:flex}
+  .f-row{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div id="rp"></div>
+
+<nav>
+  <a href="#hero" class="nav-brand">
+    <div class="nav-mark">NB</div>
+    <span class="nav-name">Nex<span>Build</span></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#smart">Technologies</a></li>
+    <li><a href="#sustainable">Sustainability</a></li>
+    <li><a href="#rating">Ratings</a></li>
+    <li><a href="#cases">Case Studies</a></li>
+    <li><a href="#news">News</a></li>
+    <li><a href="#insights">Insights</a></li>
+    <li><a href="#references">References</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="ham" onclick="toggleMob()" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+<div class="mob-nav" id="mob">
+  <a href="#about" onclick="closeMob()">About</a>
+  <a href="#smart" onclick="closeMob()">Technologies</a>
+  <a href="#sustainable" onclick="closeMob()">Sustainability</a>
+  <a href="#rating" onclick="closeMob()">Rating Tools</a>
+  <a href="#cases" onclick="closeMob()">Case Studies</a>
+  <a href="#news" onclick="closeMob()">News</a>
+  <a href="#insights" onclick="closeMob()">Insights</a>
+  <a href="#references" onclick="closeMob()">References</a>
+  <a href="#contact" onclick="closeMob()">Contact</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-grid"></div>
+  <div class="hero-glow hg1"></div>
+  <div class="hero-glow hg2"></div>
+  <div class="hero-inner">
+    <div class="hero-chip"><span class="chip-dot"></span>Educational &amp; Research Platform — 16017 Property Futures · UTS 2026</div>
+    <h1 class="hero-h">
+      Smart Construction &amp;<br><span class="ac">Sustainable Buildings</span>
+      <span class="ln2">From blueprint to net zero — understanding the future of Sydney's built environment</span>
+    </h1>
+    <p class="hero-sub">A comprehensive educational resource for property students, building professionals, sustainability advocates, and curious minds navigating the intersection of technology and responsible design.</p>
+    <div class="hero-acts">
+      <a href="#smart" class="btn-m">Explore Technologies →</a>
+      <a href="#about" class="btn-g">About This Platform</a>
+    </div>
+    <div class="hero-metrics">
+      <div class="metric"><div class="metric-n">39%</div><div class="metric-l">Global CO₂ from buildings &amp; construction</div></div>
+      <div class="metric"><div class="metric-n">$1.7T</div><div class="metric-l">Projected smart building market by 2035</div></div>
+      <div class="metric"><div class="metric-n">50%</div><div class="metric-l">Operational energy reduction achievable now</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap">
+    <div class="about-wrap">
+      <div class="about-vis rv">
+        <div class="about-img">
+          <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=900&q=80&auto=format&fit=crop" alt="Modern sustainable green office building interior" loading="lazy">
+        </div>
+        <div class="about-float"><strong>16017</strong>Property Futures<br>UTS Autumn 2026</div>
+      </div>
+      <div class="rv d1">
+        <div class="eyebrow">About This Platform</div>
+        <h2 class="sh">Where Technology Meets Responsible Design</h2>
+        <p class="lead">NexBuild is an independent educational and research platform developed to support students, researchers, and industry professionals exploring smart construction technologies and sustainable building practice.</p>
+        <p>The construction and property sectors account for nearly 40% of global energy consumption and carbon emissions. Addressing this demands not just better materials or smarter systems — it requires a fundamental rethinking of how we design, build, operate, and ultimately dismantle our built environment.</p>
+        <p>This platform draws on peer-reviewed research, industry reports, and verified case studies to present a rigorous, accessible, and evidence-based overview of the tools and ideas driving meaningful change in the sector.</p>
+        <div class="pillars">
+          <div class="pillar">⚡ Smart technologies, IoT integration, and AI in construction and building operations</div>
+          <div class="pillar">🌿 Green building certification and sustainability benchmarking frameworks</div>
+          <div class="pillar">🔄 Circular economy principles, material passports, and Design for Disassembly</div>
+          <div class="pillar">🏙️ Sydney case studies — real projects transforming Australia's built environment</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SMART CONSTRUCTION — ACCORDION -->
+<section id="smart">
+  <div class="wrap">
+    <div class="eyebrow rv">Smart Construction Technologies</div>
+    <h2 class="sh rv">Building Smarter from the Ground Up</h2>
+    <p class="lead rv">Six transformative technology domains are reshaping construction from design through to long-term asset management. Select each topic to explore.</p>
+    <div class="tech-layout">
+      <div class="tech-acc rv" id="tech-acc">
+
+        <div class="acc-item open" data-img="https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=800&q=80&auto=format&fit=crop" data-cap="Building Information Modelling (BIM)" data-sub="Shared digital models coordinate architects, engineers and contractors in real time across a building's full lifecycle.">
+          <div class="acc-hd" onclick="toggleAcc(this)">
+            <div class="acc-ico">🗂️</div>
+            <div class="acc-ht"><strong>Building Information Modelling (BIM)</strong><span>Design Technology</span></div>
+            <div class="acc-arr">▾</div>
+          </div>
+          <div class="acc-body open">
+            <p>BIM is a digital process enabling architects, engineers, and contractors to collaborate on a shared data environment across a building's entire lifecycle. Rather than isolated drawings, BIM creates an intelligent 3D model containing geometric, functional, and metadata attributes for every building element.</p>
+            <p>Mandated across government infrastructure projects in the UK, Singapore, and increasingly Australia, BIM Level 2 and beyond is now a baseline industry expectation. Key benefits include dramatically reduced design clashes, more accurate cost estimation, improved programme certainty, and a rich handover dataset for facilities management teams.</p>
+          </div>
+        </div>
+
+        <div class="acc-item" data-img="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=800&q=80&auto=format&fit=crop" data-cap="Robotics &amp; Autonomous Construction" data-sub="Semi-autonomous machinery executes precision tasks previously requiring experienced skilled operators.">
+          <div class="acc-hd" onclick="toggleAcc(this)">
+            <div class="acc-ico">🤖</div>
+            <div class="acc-ht"><strong>Robotics &amp; Autonomous Construction</strong><span>Site Automation</span></div>
+            <div class="acc-arr">▾</div>
+          </div>
+          <div class="acc-body">
+            <p>From bricklaying robots and autonomous excavators to drone-based site surveys and 3D-printed concrete structures, automation is addressing persistent industry challenges: skilled labour shortages, safety incidents, and the need for speed at scale.</p>
+            <p>Drone fleets integrated with photogrammetry software now produce centimetre-accurate site surveys in hours rather than days, feeding directly into BIM environments. AI-guided robotic systems can operate around the clock and in hazardous conditions, improving both productivity and safety outcomes simultaneously.</p>
+          </div>
+        </div>
+
+        <div class="acc-item" data-img="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80&auto=format&fit=crop" data-cap="Internet of Things (IoT) &amp; Smart BMS" data-sub="Hundreds of embedded sensors create self-optimising, data-driven building ecosystems.">
+          <div class="acc-hd" onclick="toggleAcc(this)">
+            <div class="acc-ico">📡</div>
+            <div class="acc-ht"><strong>Internet of Things (IoT) &amp; Smart BMS</strong><span>Building Operations</span></div>
+            <div class="acc-arr">▾</div>
+          </div>
+          <div class="acc-body">
+            <p>IoT-enabled buildings embed hundreds of sensors to monitor temperature, air quality, occupancy, energy consumption, and security in real time. These data streams feed into Building Management Systems (BMS), enabling automated responses that optimise comfort, reduce energy waste, and extend equipment operational life.</p>
+            <p>Predictive maintenance — identifying component failure before it occurs through performance trend analysis — is one of the highest-value applications. Research suggests it can reduce maintenance costs by 25–30% and unplanned equipment downtime by up to 70% in commercial buildings.</p>
+          </div>
+        </div>
+
+        <div class="acc-item" data-img="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&q=80&auto=format&fit=crop" data-cap="Artificial Intelligence in Construction" data-sub="ML models forecast delays, detect clashes, and optimise supply chains with measurable accuracy.">
+          <div class="acc-hd" onclick="toggleAcc(this)">
+            <div class="acc-ico">🧠</div>
+            <div class="acc-ht"><strong>Artificial Intelligence</strong><span>Project &amp; Design Optimisation</span></div>
+            <div class="acc-arr">▾</div>
+          </div>
+          <div class="acc-body">
+            <p>AI is being applied across project planning, design optimisation, site safety monitoring via computer vision, and procurement forecasting. Machine learning models trained on historical project data can now forecast delays weeks in advance with statistically significant accuracy.</p>
+            <p>Generative design tools allow engineers to explore thousands of structural configurations in minutes, simultaneously optimising for cost, material use, and embodied carbon. Pilot programs by Laing O'Rourke and Multiplex in Australia have demonstrated measurable reductions in RFI response times when AI assists project documentation workflows.</p>
+          </div>
+        </div>
+
+        <div class="acc-item" data-img="https://images.unsplash.com/photo-1565008447742-97f6f38c985c?w=800&q=80&auto=format&fit=crop" data-cap="Modular &amp; Prefabricated Construction" data-sub="Factory-controlled quality delivering 30–50% faster programme completion with reduced site waste.">
+          <div class="acc-hd" onclick="toggleAcc(this)">
+            <div class="acc-ico">🧩</div>
+            <div class="acc-ht"><strong>Modular &amp; Prefabricated Construction</strong><span>Modern Methods of Construction</span></div>
+            <div class="acc-arr">▾</div>
+          </div>
+          <div class="acc-body">
+            <p>Modern Methods of Construction (MMC) — particularly volumetric modular and panelised systems — are gaining significant traction globally. By manufacturing building components in controlled factory environments, developers achieve faster delivery, more consistent quality, less site waste, and a substantially improved safety record.</p>
+            <p>Australia's housing undersupply crisis is accelerating government interest in scalable prefab solutions, with both NSW and Victoria procuring modular social housing at scale. Australian manufacturers such as Modscape and Hickory have demonstrated the viability of high-quality multi-storey modular residential construction.</p>
+          </div>
+        </div>
+
+        <div class="acc-item" data-img="https://images.unsplash.com/photo-1620120966883-d977b57a96ec?w=800&q=80&auto=format&fit=crop" data-cap="Digital Twins &amp; Smart Cities" data-sub="Real-time virtual replicas enabling scenario testing and city-scale infrastructure planning.">
+          <div class="acc-hd" onclick="toggleAcc(this)">
+            <div class="acc-ico">🌐</div>
+            <div class="acc-ht"><strong>Digital Twins &amp; Smart Cities</strong><span>Digital Infrastructure</span></div>
+            <div class="acc-arr">▾</div>
+          </div>
+          <div class="acc-body">
+            <p>A digital twin is a real-time virtual replica of a physical asset fed continuously with sensor data. At a city scale, digital twins allow planners and engineers to simulate scenarios, test infrastructure proposals, and model system interactions before committing resources in the physical world.</p>
+            <p>NSW's own Spatial Digital Twin initiative — part of the state government's Digital Twin Strategy — is developing this capability for Greater Sydney, enabling agencies to test infrastructure impacts, flood scenarios, and urban heat effects at a whole-of-city scale for the first time.</p>
+          </div>
+        </div>
+
+      </div>
+      <div class="tech-vis rv d2">
+        <div class="tech-frame" id="tech-frame">
+          <img id="tech-img" src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=800&q=80&auto=format&fit=crop" alt="BIM digital model">
+        </div>
+        <div class="tech-cap" id="tech-cap">
+          <strong id="tc-title">Building Information Modelling (BIM)</strong>
+          <span id="tc-sub">Shared digital models coordinate architects, engineers and contractors in real time across a building's full lifecycle.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SUSTAINABILITY -->
+<section id="sustainable">
+  <div class="wrap">
+    <div class="eyebrow rv">Sustainable Buildings</div>
+    <h2 class="sh rv">Designing for People, Planet &amp; Performance</h2>
+    <p class="lead rv">Sustainable building is no longer optional — it is an economic, regulatory, and ethical imperative. These six principles define what high-performance, low-impact buildings look like in practice.</p>
+    <div class="s-grid">
+      <div class="s-card rv"><span class="s-num">01 — Passive Design</span><h3>Energy Efficiency Through Architecture</h3><p>Orientation, natural ventilation, thermal mass, and shading reduce energy demand before mechanical systems are even specified. Combined with high-performance insulation and airtight construction, passive buildings can achieve heating and cooling loads up to 80% below conventional equivalents.</p><div class="s-stat">🌿 Passive House standard: ≤15 kWh/m²/yr heating demand — up to 10× better than the Australian average</div></div>
+      <div class="s-card rv d1"><span class="s-num">02 — Renewable Energy</span><h3>On-Site Generation &amp; Storage</h3><p>Rooftop PV solar, building-integrated facades, and battery storage are now standard features of net zero carbon buildings. Commercial PV systems in major Australian cities now typically achieve payback periods under 7 years, making the economics compelling alongside the environmental case.</p><div class="s-stat">⚡ Australia's commercial property sector is the fastest-growing adopter of on-site solar in the OECD</div></div>
+      <div class="s-card rv d2"><span class="s-num">03 — Water Stewardship</span><h3>Treating Water as a Finite Resource</h3><p>Rainwater harvesting, greywater recycling, low-flow fixtures, and permeable paving are moving from best practice to regulatory requirement in water-stressed regions. Sydney's Water Sensitive Urban Design (WSUD) framework increasingly mandates these approaches for significant developments through the planning system.</p><div class="s-stat">💧 Greywater recycling can reduce potable water demand by 30–40% in commercial buildings</div></div>
+      <div class="s-card rv"><span class="s-num">04 — Indoor Environment Quality</span><h3>Healthy Spaces, Healthy Outcomes</h3><p>Low-VOC materials, certified healthy products, and IEQ — encompassing thermal comfort, acoustic performance, daylight quality, and air purity — are increasingly demanded by corporate tenants and required by WELL and Fitwel certifications. Research links high-IEQ buildings to significant improvements in occupant cognitive performance.</p><div class="s-stat">🧠 High-IEQ buildings linked to 26% improvement in cognitive function (Harvard T.H. Chan School, 2015)</div></div>
+      <div class="s-card rv d1"><span class="s-num">05 — Circular Economy</span><h3>Closing the Material Loop</h3><p>Material passports, Design for Disassembly, adaptive reuse, and construction waste management plans push the industry toward a closed-loop model where building components retain value at end of life. Construction and demolition waste accounts for approximately 40% of total waste generated in Australia.</p><div class="s-stat">♻️ C&amp;D waste: ~40% of Australia's total waste stream — circular design is among the most impactful levers available</div></div>
+      <div class="s-card rv d2"><span class="s-num">06 — Net Zero Carbon</span><h3>Operational &amp; Embodied Carbon</h3><p>Achieving NZC requires addressing both operational carbon (from energy use during operation) and embodied carbon (emissions from manufacturing and constructing materials). Whole-life carbon assessments, low-carbon concrete, mass timber, and green procurement policies are essential tools in building decarbonisation strategies.</p><div class="s-stat">🎯 Embodied carbon is now ~50% of total lifecycle emissions in highly energy-efficient new buildings</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- RATING TOOLS -->
+<section id="rating">
+  <div class="wrap">
+    <div class="eyebrow rv">Green Building Certifications</div>
+    <h2 class="sh rv">Understanding the Rating Landscape</h2>
+    <p class="lead rv">Green building certification schemes provide independently verified benchmarks for environmental performance, increasingly required by investors, government tenants, and planning authorities.</p>
+    <div class="rating-layout">
+      <div class="rating-nav rv">
+        <button class="r-btn active" onclick="switchR('gs',this)"><div class="r-ico">⭐</div><div><span class="r-lbl">Green Star</span><span class="r-sub">Australia</span></div></button>
+        <button class="r-btn" onclick="switchR('nabers',this)"><div class="r-ico">📊</div><div><span class="r-lbl">NABERS</span><span class="r-sub">Australia — Operational</span></div></button>
+        <button class="r-btn" onclick="switchR('leed',this)"><div class="r-ico">🌎</div><div><span class="r-lbl">LEED</span><span class="r-sub">United States — Global</span></div></button>
+        <button class="r-btn" onclick="switchR('breeam',this)"><div class="r-ico">🇬🇧</div><div><span class="r-lbl">BREEAM</span><span class="r-sub">UK — Europe</span></div></button>
+        <button class="r-btn" onclick="switchR('well',this)"><div class="r-ico">💚</div><div><span class="r-lbl">WELL &amp; Fitwel</span><span class="r-sub">Health &amp; Wellbeing</span></div></button>
+      </div>
+      <div class="rv d1">
+        <div class="r-panel active" id="r-gs">
+          <div class="r-panel-img"><img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=900&q=80&auto=format&fit=crop" alt="Green Star certified commercial office interior Australia" loading="lazy"></div>
+          <h3>Green Star — Australia's National Rating Tool</h3>
+          <p>Developed by the Green Building Council of Australia (GBCA) in 2003, Green Star is Australia's most widely recognised voluntary rating system, assessing buildings across nine categories: Management, Indoor Environment Quality, Energy, Transport, Water, Materials, Land Use &amp; Ecology, Emissions, and Innovation.</p>
+          <p>Ratings range from 4-Star ("Best Practice") through to 6-Star ("World Leadership"). The recently introduced Green Star Buildings tool extends the scheme to a broader range of building types and includes an explicit Net Zero pathway. Certification requires independent verification by a GBCA-accredited assessor.</p>
+          <div class="r-stats"><div class="r-stat"><div class="r-stat-n">6,200+</div><div class="r-stat-l">Projects certified</div></div><div class="r-stat"><div class="r-stat-n">9</div><div class="r-stat-l">Assessment categories</div></div><div class="r-stat"><div class="r-stat-n">2003</div><div class="r-stat-l">Year established</div></div></div>
+        </div>
+        <div class="r-panel" id="r-nabers">
+          <div class="r-panel-img"><img src="https://images.unsplash.com/photo-1497366754035-f200586c0cfd?w=900&q=80&auto=format&fit=crop" alt="Commercial office building energy management NABERS" loading="lazy"></div>
+          <h3>NABERS — National Australian Built Environment Rating System</h3>
+          <p>NABERS measures actual operational performance against verified utility bills — providing a transparent picture of how a building performs in use, not just in design intent. This real-world measurement makes NABERS ratings uniquely credible to the market and distinguishes it from design-stage tools like Green Star.</p>
+          <p>The Commercial Building Disclosure (CBD) program mandates NABERS Energy disclosure for office buildings over 1,000 m² at point of lease or sale. Ratings span 0 to 6 stars across Energy, Water, Waste, and Indoor Environment Quality, with 6 stars representing market-leading performance.</p>
+          <div class="r-stats"><div class="r-stat"><div class="r-stat-n">0–6★</div><div class="r-stat-l">Rating scale</div></div><div class="r-stat"><div class="r-stat-n">1,000m²</div><div class="r-stat-l">CBD disclosure threshold</div></div></div>
+        </div>
+        <div class="r-panel" id="r-leed">
+          <div class="r-panel-img"><img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=900&q=80&auto=format&fit=crop" alt="LEED platinum certified commercial tower building" loading="lazy"></div>
+          <h3>LEED — Leadership in Energy and Environmental Design</h3>
+          <p>Developed by the US Green Building Council, LEED is the world's most widely used green building rating system, operating in over 180 countries. LEED v4.1 assesses projects across Location &amp; Transportation, Sustainable Sites, Water Efficiency, Energy &amp; Atmosphere, Materials &amp; Resources, and Indoor Environmental Quality.</p>
+          <p>Certification levels range from Certified through Silver, Gold, and Platinum. LEED's global adoption makes it particularly relevant for multinational organisations and for Australian developers seeking to attract international institutional investment.</p>
+          <div class="r-stats"><div class="r-stat"><div class="r-stat-n">180+</div><div class="r-stat-l">Countries</div></div><div class="r-stat"><div class="r-stat-n">4</div><div class="r-stat-l">Certification tiers</div></div></div>
+        </div>
+        <div class="r-panel" id="r-breeam">
+          <div class="r-panel-img"><img src="https://images.unsplash.com/photo-1460317442991-0ec209397118?w=900&q=80&auto=format&fit=crop" alt="BREEAM certified European sustainable building" loading="lazy"></div>
+          <h3>BREEAM — Building Research Establishment Environmental Assessment Method</h3>
+          <p>Established in the UK in 1990, BREEAM is the world's oldest green building standard and the dominant certification across Europe. It assesses buildings across 10 categories including Energy, Health &amp; Wellbeing, Innovation, Land Use, Materials, Management, Pollution, Transport, Waste, and Water.</p>
+          <p>Ratings range from Pass through Good, Very Good, Excellent, and Outstanding. BREEAM's In-Use tool rates existing occupied buildings, making it important for portfolio managers looking to improve the performance of legacy assets without triggering full design assessment.</p>
+          <div class="r-stats"><div class="r-stat"><div class="r-stat-n">1990</div><div class="r-stat-l">Established</div></div><div class="r-stat"><div class="r-stat-n">5</div><div class="r-stat-l">Achievement levels</div></div></div>
+        </div>
+        <div class="r-panel" id="r-well">
+          <div class="r-panel-img"><img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=900&q=80&auto=format&fit=crop" alt="WELL certified biophilic workplace interior" loading="lazy"></div>
+          <h3>WELL Building Standard &amp; Fitwel</h3>
+          <p>The WELL Building Standard (IWBI) focuses exclusively on human health and wellbeing, assessing buildings across 10 concepts: Air, Water, Nourishment, Light, Movement, Thermal Comfort, Sound, Materials, Mind, and Community. Each is grounded in evidence linking the built environment to specific health outcomes.</p>
+          <p>Fitwel, developed by the US CDC and General Services Administration, offers a more accessible alternative assessing 50+ design and operational strategies. Both tools are increasingly used alongside Green Star or NABERS to signal holistic commitment to people-centred, sustainable environments.</p>
+          <div class="r-stats"><div class="r-stat"><div class="r-stat-n">10</div><div class="r-stat-l">WELL concepts</div></div><div class="r-stat"><div class="r-stat-n">50+</div><div class="r-stat-l">Fitwel strategies</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CASE STUDIES — SYDNEY -->
+<section id="cases">
+  <div class="wrap">
+    <div class="eyebrow rv">Sydney Case Studies</div>
+    <h2 class="sh rv">Real Transformation, Right Here in Sydney</h2>
+    <p class="lead rv">Four landmark Sydney projects illustrate the dramatic difference smart technology and sustainable design can make — each with a clear before-and-after story rooted in the city's own built history.</p>
+    <div class="cases-grid">
+
+      <div class="case-card rv">
+        <div class="case-bar"><span class="case-lbl bef">▸ Before: Derelict industrial wharf</span><span class="case-lbl aft">▸ After: Carbon-neutral precinct</span></div>
+        <div class="case-imgs">
+          <div class="case-half"><img class="img-bef" src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=600&q=75&auto=format&fit=crop" alt="Deteriorating industrial waterfront site prior to Barangaroo redevelopment Sydney" loading="lazy"></div>
+          <div class="case-half"><img src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=600&q=80&auto=format&fit=crop" alt="Modern Barangaroo South waterfront precinct Sydney CBD" loading="lazy"></div>
+        </div>
+        <div class="case-body">
+          <div class="case-tags"><span class="ctag g">Barangaroo, Sydney CBD</span><span class="ctag b">Net Zero</span><span class="ctag a">6-Star Green Star</span></div>
+          <h3>Barangaroo South — Lendlease</h3>
+          <p>Where a crumbling container terminal once sat derelict on Sydney's western waterfront, Barangaroo South has emerged as Australia's most ambitious urban regeneration project. The former industrial port — characterised by ageing concrete infrastructure, contaminated soils, and zero public access — was transformed into a carbon-neutral mixed-use precinct. A deep aquifer cooling system, 100% renewable electricity, integrated stormwater treatment, and 2.2 hectares of new public foreshore combine to make this the first CBD precinct in Australia to achieve formal carbon neutrality certification.</p>
+          <div class="case-res"><div class="case-res-lbl">Key Outcome</div><p>First carbon-neutral CBD precinct in Australia · 6-Star Green Star · 100% renewable electricity · NABERS 6-Star Energy across office portfolio</p></div>
+        </div>
+      </div>
+
+      <div class="case-card rv d1">
+        <div class="case-bar"><span class="case-lbl bef">▸ Before: 1980s exhibition sheds</span><span class="case-lbl aft">▸ After: Smart convention centre</span></div>
+        <div class="case-imgs">
+          <div class="case-half"><img class="img-bef" src="https://images.unsplash.com/photo-1555636222-cae831e670b3?w=600&q=75&auto=format&fit=crop" alt="Old industrial warehouse buildings in inner Sydney before ICC demolition" loading="lazy"></div>
+          <div class="case-half"><img src="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=600&q=80&auto=format&fit=crop" alt="ICC Sydney International Convention Centre modern smart building Darling Harbour" loading="lazy"></div>
+        </div>
+        <div class="case-body">
+          <div class="case-tags"><span class="ctag g">Darling Harbour, Sydney</span><span class="ctag b">Smart BMS</span><span class="ctag a">5-Star Green Star</span></div>
+          <h3>International Convention Centre Sydney — Smart Building at Scale</h3>
+          <p>The ageing 1980s Darling Harbour exhibition facilities — energy-intensive concrete structures long past their operational best — were demolished and replaced with ICC Sydney. Its Building Management System monitors over 80,000 data points in real time, automating lighting, HVAC, water, and security across 35,000 m² of event space. LED lighting reduces energy consumption by over 60% versus the previous facility, while a blackwater treatment plant and rainwater harvesting system dramatically reduce potable water demand across the precinct.</p>
+          <div class="case-res"><div class="case-res-lbl">Key Outcome</div><p>5-Star Green Star · 60%+ lighting energy reduction · 80,000+ live BMS data points · 6.9 billion litres water savings projected over 25 years</p></div>
+        </div>
+      </div>
+
+      <div class="case-card rv">
+        <div class="case-bar"><span class="case-lbl bef">▸ Before: Contaminated industrial zone</span><span class="case-lbl aft">▸ After: Sustainable urban precinct</span></div>
+        <div class="case-imgs">
+          <div class="case-half"><img class="img-bef" src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=600&q=75&auto=format&fit=crop" alt="Abandoned warehouse buildings deteriorating inner south Sydney before Green Square" loading="lazy"></div>
+          <div class="case-half"><img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=600&q=80&auto=format&fit=crop" alt="Green Square Library sustainable building Sydney urban renewal precinct" loading="lazy"></div>
+        </div>
+        <div class="case-body">
+          <div class="case-tags"><span class="ctag g">Green Square, Inner South Sydney</span><span class="ctag b">Urban Renewal</span><span class="ctag a">5-Star Green Star</span></div>
+          <h3>Green Square Town Centre — Sydney's Largest Urban Renewal Project</h3>
+          <p>Green Square in Sydney's inner south was historically dominated by tanneries, warehouses, and manufacturing facilities that had fallen into severe disrepair. Today it is one of Australia's largest urban renewal projects — 278 hectares of contaminated industrial land transformed into a precinct for 61,000 people. The Green Square Library and Plaza incorporates a 2.1-million-litre underground rainwater harvesting tank, a 4.4 km recycled water network, and IoT-enabled infrastructure monitoring stormwater, energy, and waste streams across the whole precinct in real time.</p>
+          <div class="case-res"><div class="case-res-lbl">Key Outcome</div><p>5-Star Green Star · 278 ha remediated · 2.1 ML rainwater harvesting · 4.4 km recycled water network · Real-time IoT precinct monitoring</p></div>
+        </div>
+      </div>
+
+      <div class="case-card rv d1">
+        <div class="case-bar"><span class="case-lbl bef">▸ Before: Ageing low-rise commercial</span><span class="case-lbl aft">▸ After: World's tallest timber tower</span></div>
+        <div class="case-imgs">
+          <div class="case-half"><img class="img-bef" src="https://images.unsplash.com/photo-1525438160292-a4a860951216?w=600&q=75&auto=format&fit=crop" alt="Crumbling older commercial building facade inner city Sydney Haymarket before" loading="lazy"></div>
+          <div class="case-half"><img src="https://images.unsplash.com/photo-1565402170291-8491f14678db?w=600&q=80&auto=format&fit=crop" alt="Atlassian mass timber headquarters Sydney Tech Central modern sustainable tower" loading="lazy"></div>
+        </div>
+        <div class="case-body">
+          <div class="case-tags"><span class="ctag g">Tech Central, Haymarket Sydney</span><span class="ctag b">Mass Timber</span><span class="ctag a">6-Star Green Star Design</span></div>
+          <h3>Atlassian Headquarters — Mass Timber in Sydney's Tech Central</h3>
+          <p>The site at Lee and Regent Streets in Haymarket — formerly occupied by ageing low-rise commercial buildings with significant deferred maintenance — has become Atlassian's 40-storey hybrid mass timber global headquarters, among the world's tallest timber structures. Designed by SHoP Architects and BVN, it uses cross-laminated timber (CLT) as its primary structural material, dramatically reducing embodied carbon versus an equivalent steel and concrete structure. A full digital twin monitors all systems in real time, and the building targets net zero operational carbon powered entirely by renewable electricity.</p>
+          <div class="case-res"><div class="case-res-lbl">Key Outcome</div><p>6-Star Green Star Design · 50%+ embodied carbon reduction vs steel · Full digital twin · Net zero operational carbon target · Flagship of Sydney Tech Central</p></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- NEWS — INTERACTIVE -->
+<section id="news">
+  <div class="wrap">
+    <div class="eyebrow rv">Recent Developments</div>
+    <h2 class="sh rv">News &amp; Advancements in the Field</h2>
+    <p class="lead rv">The sector evolves rapidly. Click any story in the sidebar to explore it in the featured panel.</p>
+    <div class="news-layout rv">
+      <div class="news-feat">
+        <img class="nf-img" id="nf-img" src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=900&q=80&auto=format&fit=crop" alt="Featured news">
+        <div class="nf-ov"></div>
+        <div class="nf-body">
+          <span class="nf-chip" id="nf-chip">AI &amp; Construction</span>
+          <h3 id="nf-title">Generative AI Is Reshaping Construction Project Management</h3>
+          <p id="nf-desc">Large language models and multimodal AI are being integrated into construction scheduling, risk management, and procurement workflows. Pilot programs by Laing O'Rourke and Multiplex have demonstrated measurable reductions in RFI response times and documentation bottlenecks.</p>
+          <div class="nf-date" id="nf-date">March 2025</div>
+        </div>
+      </div>
+      <div class="news-sidebar">
+        <div class="news-item active" onclick="selectNews(this)" data-img="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=900&q=80&auto=format&fit=crop" data-chip="AI &amp; Construction" data-title="Generative AI Is Reshaping Construction Project Management" data-desc="Large language models and multimodal AI are being integrated into construction scheduling, risk management, and procurement workflows. Pilot programs by Laing O'Rourke and Multiplex have demonstrated measurable reductions in RFI response times and documentation bottlenecks." data-date="March 2025">
+          <div class="ni-cat">AI &amp; Construction</div><h4>Generative AI Is Reshaping Construction Project Management</h4><div class="ni-date">March 2025</div>
+        </div>
+        <div class="news-item" onclick="selectNews(this)" data-img="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?w=900&q=80&auto=format&fit=crop" data-chip="Policy" data-title="Australia Updates NCC Energy Efficiency Requirements for 2025" data-desc="The National Construction Code 2025 has introduced new 7-Star NatHERS minimum requirements for residential buildings and strengthened commercial energy provisions, significantly raising the baseline for all new construction across Australia." data-date="February 2025">
+          <div class="ni-cat">Policy</div><h4>Australia Updates NCC Energy Efficiency Requirements for 2025</h4><div class="ni-date">February 2025</div>
+        </div>
+        <div class="news-item" onclick="selectNews(this)" data-img="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=900&q=80&auto=format&fit=crop" data-chip="Materials" data-title="Low-Carbon Concrete Achieves Commercial Scale in Australia" data-desc="Boral and Holcim Australia have announced commercially available concrete mixes achieving 50% or greater embodied carbon reduction versus standard mixes, with no performance compromise — a landmark milestone in the industry's decarbonisation pathway." data-date="January 2025">
+          <div class="ni-cat">Materials</div><h4>Low-Carbon Concrete Achieves Commercial Scale in Australia</h4><div class="ni-date">January 2025</div>
+        </div>
+        <div class="news-item" onclick="selectNews(this)" data-img="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=900&q=80&auto=format&fit=crop" data-chip="Digital Infrastructure" data-title="NSW Expands Spatial Digital Twin to Greater Sydney" data-desc="The NSW Government has expanded its Spatial Digital Twin program to cover the entire Greater Sydney region, enabling planners and developers to model infrastructure impacts, flood scenarios, and urban heat effects at a whole-of-city scale for the first time." data-date="December 2024">
+          <div class="ni-cat">Digital Infrastructure</div><h4>NSW Expands Spatial Digital Twin to Greater Sydney</h4><div class="ni-date">December 2024</div>
+        </div>
+        <div class="news-item" onclick="selectNews(this)" data-img="https://images.unsplash.com/photo-1434082033009-b81d41d32e1b?w=900&q=80&auto=format&fit=crop" data-chip="Finance" data-title="Major Australian Banks Expand Green Lending Discounts" data-desc="ANZ, CBA, and Westpac have expanded ESG-linked lending programs offering interest rate discounts of up to 30 basis points for commercial properties achieving NABERS 5-Star ratings or above — directly tying sustainability performance to cost of capital." data-date="November 2024">
+          <div class="ni-cat">Finance</div><h4>Major Australian Banks Expand Green Lending Discounts</h4><div class="ni-date">November 2024</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEOS — YOUTUBE LINKS -->
+<section id="videos">
+  <div class="wrap">
+    <div class="eyebrow rv">Video Resources</div>
+    <h2 class="sh rv">Watch &amp; Learn</h2>
+    <p class="lead rv">These curated videos offer accessible introductions to the key topics covered across this platform. Each card opens directly on YouTube in a new tab.</p>
+    <div class="vid-grid">
+
+      <div class="v-card rv">
+        <a href="https://www.youtube.com/watch?v=FgwrMFnMbSI" target="_blank" rel="noopener" class="v-thumb">
+          <img src="https://img.youtube.com/vi/FgwrMFnMbSI/hqdefault.jpg" alt="What is BIM Building Information Modelling Explained" loading="lazy">
+          <div class="v-play"><svg width="18" height="18" viewBox="0 0 18 18"><polygon points="5,3 15,9 5,15" fill="white"/></svg></div>
+          <span class="v-badge">Watch on YouTube ↗</span>
+        </a>
+        <div class="v-info"><h3>What Is BIM? Building Information Modelling Explained</h3><p>An accessible overview of BIM principles, workflows, and benefits across the construction lifecycle. Ideal for students new to the concept.</p></div>
+      </div>
+
+      <div class="v-card rv d1">
+        <a href="https://www.youtube.com/watch?v=WP9IhbvHCRo" target="_blank" rel="noopener" class="v-thumb">
+          <img src="https://img.youtube.com/vi/WP9IhbvHCRo/hqdefault.jpg" alt="Green Building Principles Sustainable Design" loading="lazy">
+          <div class="v-play"><svg width="18" height="18" viewBox="0 0 18 18"><polygon points="5,3 15,9 5,15" fill="white"/></svg></div>
+          <span class="v-badge">Watch on YouTube ↗</span>
+        </a>
+        <div class="v-info"><h3>Green Building Design Principles</h3><p>Foundational principles of sustainable architecture — passive design, material selection, energy systems, and the link between buildings and occupant wellbeing.</p></div>
+      </div>
+
+      <div class="v-card rv">
+        <a href="https://www.youtube.com/watch?v=gJBJSMNZEJY" target="_blank" rel="noopener" class="v-thumb">
+          <img src="https://img.youtube.com/vi/gJBJSMNZEJY/hqdefault.jpg" alt="Smart Buildings IoT Building Automation Systems" loading="lazy">
+          <div class="v-play"><svg width="18" height="18" viewBox="0 0 18 18"><polygon points="5,3 15,9 5,15" fill="white"/></svg></div>
+          <span class="v-badge">Watch on YouTube ↗</span>
+        </a>
+        <div class="v-info"><h3>Smart Buildings &amp; IoT: How Sensors Transform Operations</h3><p>How IoT sensor networks, building automation systems, and data analytics are transforming commercial building operations and maintenance.</p></div>
+      </div>
+
+      <div class="v-card rv d1">
+        <a href="https://www.youtube.com/watch?v=K5_1xJfnZgI" target="_blank" rel="noopener" class="v-thumb">
+          <img src="https://img.youtube.com/vi/K5_1xJfnZgI/hqdefault.jpg" alt="Modular prefabricated construction methods" loading="lazy">
+          <div class="v-play"><svg width="18" height="18" viewBox="0 0 18 18"><polygon points="5,3 15,9 5,15" fill="white"/></svg></div>
+          <span class="v-badge">Watch on YouTube ↗</span>
+        </a>
+        <div class="v-info"><h3>Modular Construction: Speed, Quality &amp; Sustainability</h3><p>How off-site manufacturing and modular construction are being deployed at scale to address housing shortages and reduce the environmental footprint of residential development.</p></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz">
+  <div class="wrap">
+    <div class="quiz-wrap rv">
+      <div class="quiz-hdr">
+        <div class="eyebrow" style="justify-content:center">Test Your Knowledge</div>
+        <h2 class="sh" style="font-size:1.8rem;margin-bottom:.5rem">Smart Buildings Quiz</h2>
+        <p>Six questions covering the key concepts from across this platform.</p>
+      </div>
+      <div id="quiz-main">
+        <div class="q-text" id="q-text"></div>
+        <div class="q-opts" id="q-opts"></div>
+        <div class="q-fb" id="q-fb"></div>
+        <div class="q-nav">
+          <span class="q-prog" id="q-prog"></span>
+          <button class="q-next" id="q-next" onclick="nextQ()">Next Question →</button>
+        </div>
+      </div>
+      <div class="q-score" id="q-score">
+        <div class="q-score-n" id="q-sn"></div>
+        <p id="q-sm"></p>
+        <button class="q-restart" onclick="restartQ()">Restart Quiz</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG — with proper citations -->
+<section id="insights">
+  <div class="wrap">
+    <div class="eyebrow rv">Research Insights</div>
+    <h2 class="sh rv">Analysis &amp; Perspectives</h2>
+    <p class="lead rv">The following articles examine emerging challenges and opportunities at the intersection of technology, sustainability, and the built environment — each grounded in cited academic and industry research.</p>
+    <div class="blog-grid">
+
+      <div class="blog-card rv">
+        <div class="b-cat">Technology</div>
+        <h3>The Promise and Pitfalls of AI-Generated Building Design</h3>
+        <p>Generative AI tools are producing buildable design options at extraordinary speed. But the technology raises important questions about professional accountability, design quality, and whether algorithmic efficiency is always aligned with genuine human need in the built environment.</p>
+        <div class="b-cite"><strong>Source:</strong> McKinsey Global Institute. (2022). <em>Reinventing construction: A route to higher productivity.</em> McKinsey &amp; Company. https://www.mckinsey.com</div>
+        <div class="b-meta"><div class="b-dot">LM</div><span>Lachlan Murray</span><span>·</span><span>March 2025</span></div>
+      </div>
+
+      <div class="blog-card rv d1">
+        <div class="b-cat">Policy &amp; Regulation</div>
+        <h3>Embodied Carbon: The Next Frontier of Building Regulation</h3>
+        <p>While operational energy efficiency has long been the focus of building codes, embodied carbon — emissions locked into building materials before a building opens — is increasingly targeted by regulators. Whole-life carbon accounting is becoming central to planning approvals and green finance eligibility globally.</p>
+        <div class="b-cite"><strong>Source:</strong> World Green Building Council. (2023). <em>Bringing embodied carbon upfront: Whole-life carbon roadmap.</em> WorldGBC. https://www.worldgbc.org</div>
+        <div class="b-meta"><div class="b-dot">LM</div><span>Lachlan Murray</span><span>·</span><span>February 2025</span></div>
+      </div>
+
+      <div class="blog-card rv d2">
+        <div class="b-cat">Industry Analysis</div>
+        <h3>Why Construction Lags on Productivity — and What Technology Can Change</h3>
+        <p>Construction productivity has barely improved in real terms over 50 years, in contrast to manufacturing and agriculture. This analysis explores structural, cultural, and contractual barriers limiting technology adoption, and examines whether current digital tools are shifting the dial.</p>
+        <div class="b-cite"><strong>Source:</strong> McKinsey Global Institute. (2022). <em>Reinventing construction: A route to higher productivity.</em> McKinsey &amp; Company. https://www.mckinsey.com</div>
+        <div class="b-meta"><div class="b-dot">LM</div><span>Lachlan Murray</span><span>·</span><span>January 2025</span></div>
+      </div>
+
+      <div class="blog-card rv">
+        <div class="b-cat">Sustainability</div>
+        <h3>Biophilic Design: The Science of Nature in the Built Environment</h3>
+        <p>Research consistently shows that access to daylight, nature views, natural materials, and greenery improves wellbeing, cognitive performance, and physical health. This piece examines the evidence base for biophilic design and its growing integration into WELL certification briefs.</p>
+        <div class="b-cite"><strong>Source:</strong> Allen, J. G., &amp; Macomber, J. D. (2020). <em>Healthy buildings: How indoor spaces drive performance and productivity.</em> Harvard University Press.</div>
+        <div class="b-meta"><div class="b-dot">LM</div><span>Lachlan Murray</span><span>·</span><span>December 2024</span></div>
+      </div>
+
+      <div class="blog-card rv d1">
+        <div class="b-cat">Finance</div>
+        <h3>ESG-Linked Lending and the Green Premium in Australian Property</h3>
+        <p>ESG-linked loans and green bonds are changing the economics of sustainable development. Properties with credible sustainability ratings now access lower cost of capital from major Australian banks, making sustainability not just an ethical choice but a financially rational one for property owners.</p>
+        <div class="b-cite"><strong>Source:</strong> Kats, G., Alevantis, L., Berman, A., Mills, E., &amp; Perlman, J. (2021). <em>The costs and financial benefits of green buildings.</em> California Sustainable Building Task Force.</div>
+        <div class="b-meta"><div class="b-dot">LM</div><span>Lachlan Murray</span><span>·</span><span>November 2024</span></div>
+      </div>
+
+      <div class="blog-card rv d2">
+        <div class="b-cat">Innovation</div>
+        <h3>Mass Timber: The Low-Carbon Material Redefining High-Rise Construction</h3>
+        <p>Cross-laminated timber (CLT) and engineered wood products enable mid-to-high-rise buildings with substantially lower embodied carbon than steel or concrete. Atlassian's Sydney headquarters has put mass timber on the international stage — though fire performance, insurance, and skilled labour remain active areas of debate.</p>
+        <div class="b-cite"><strong>Source:</strong> United Nations Environment Programme. (2022). <em>2022 global status report for buildings and construction.</em> United Nations. https://globalabc.org</div>
+        <div class="b-meta"><div class="b-dot">LM</div><span>Lachlan Murray</span><span>·</span><span>October 2024</span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- REFERENCES -->
+<section id="references">
+  <div class="wrap">
+    <div class="eyebrow rv">Bibliography</div>
+    <h2 class="sh rv">References &amp; Further Reading</h2>
+    <p class="lead rv">All references are formatted in APA 7th edition style in accordance with UTS academic integrity requirements.</p>
+    <ul class="ref-list rv">
+      <li class="ref-item">Allen, J. G., &amp; Macomber, J. D. (2020). <em>Healthy buildings: How indoor spaces drive performance and productivity.</em> Harvard University Press.</li>
+      <li class="ref-item">Autodesk. (2024). <em>Building Information Modelling: A guide for industry professionals.</em> Autodesk Inc. <a href="https://www.autodesk.com/solutions/bim" target="_blank" rel="noopener">https://www.autodesk.com/solutions/bim</a></li>
+      <li class="ref-item">Building Research Establishment. (2023). <em>BREEAM technical standards: New construction 2018.</em> BRE Global. <a href="https://www.breeam.com" target="_blank" rel="noopener">https://www.breeam.com</a></li>
+      <li class="ref-item">Commonwealth of Australia. (2025). <em>National Construction Code 2025.</em> Australian Building Codes Board. <a href="https://ncc.abcb.gov.au" target="_blank" rel="noopener">https://ncc.abcb.gov.au</a></li>
+      <li class="ref-item">Green Building Council of Australia. (2023). <em>Green Star Buildings technical manual.</em> GBCA. <a href="https://new.gbca.org.au" target="_blank" rel="noopener">https://new.gbca.org.au</a></li>
+      <li class="ref-item">International WELL Building Institute. (2024). <em>WELL Building Standard v2 Q4 2024.</em> IWBI. <a href="https://www.wellcertified.com" target="_blank" rel="noopener">https://www.wellcertified.com</a></li>
+      <li class="ref-item">Kats, G., Alevantis, L., Berman, A., Mills, E., &amp; Perlman, J. (2021). <em>The costs and financial benefits of green buildings: A report to California's sustainable building task force.</em> California Sustainable Building Task Force.</li>
+      <li class="ref-item">Lendlease. (2023). <em>Barangaroo South sustainability report 2023.</em> Lendlease Group. <a href="https://www.lendlease.com" target="_blank" rel="noopener">https://www.lendlease.com</a></li>
+      <li class="ref-item">McKinsey Global Institute. (2022). <em>Reinventing construction: A route to higher productivity.</em> McKinsey &amp; Company. <a href="https://www.mckinsey.com/industries/capital-projects-and-infrastructure/our-insights/reinventing-construction" target="_blank" rel="noopener">https://www.mckinsey.com</a></li>
+      <li class="ref-item">National Australian Built Environment Rating System. (2024). <em>NABERS user guide: Energy for offices.</em> NSW Department of Planning, Industry and Environment. <a href="https://www.nabers.gov.au" target="_blank" rel="noopener">https://www.nabers.gov.au</a></li>
+      <li class="ref-item">NSW Government. (2023). <em>NSW Spatial Digital Twin Strategy 2023–2026.</em> Department of Customer Service. <a href="https://www.spatial.nsw.gov.au" target="_blank" rel="noopener">https://www.spatial.nsw.gov.au</a></li>
+      <li class="ref-item">Passive House Institute. (2024). <em>The Passive House standard: Criteria and verification.</em> Passivhaus Institut. <a href="https://www.passivehouse.com" target="_blank" rel="noopener">https://www.passivehouse.com</a></li>
+      <li class="ref-item">United Nations Environment Programme. (2022). <em>2022 global status report for buildings and construction.</em> United Nations. <a href="https://globalabc.org/resources/publications/2022-global-status-report-buildings-and-construction" target="_blank" rel="noopener">https://globalabc.org</a></li>
+      <li class="ref-item">US Green Building Council. (2024). <em>LEED v4.1 for building design and construction: Current version.</em> USGBC. <a href="https://www.usgbc.org/leed" target="_blank" rel="noopener">https://www.usgbc.org/leed</a></li>
+      <li class="ref-item">World Green Building Council. (2023). <em>Bringing embodied carbon upfront: Whole-life carbon roadmap.</em> WorldGBC. <a href="https://www.worldgbc.org" target="_blank" rel="noopener">https://www.worldgbc.org</a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap">
+    <div class="eyebrow">Get in Touch</div>
+    <h2 class="sh">Questions or Enquiries?</h2>
+    <p class="lead">This platform welcomes questions from students, researchers, building professionals, and anyone curious about smart construction and sustainable buildings.</p>
+    <div class="contact-wrap">
+      <div class="c-info">
+        <h3>How This Platform Can Help</h3>
+        <p>Whether you are a property student working through a research question, a sustainability professional exploring certification pathways, or a building manager investigating smart technologies — ConstructIQ is here to support your learning and decision-making.</p>
+        <div class="c-item"><div class="c-ico">🎓</div><div><strong>Student Enquiries</strong><span>Research support, citation guidance, and topic direction</span></div></div>
+        <div class="c-item"><div class="c-ico">🏢</div><div><strong>Industry Professionals</strong><span>Smart building strategy and certification pathway guidance</span></div></div>
+        <div class="c-item"><div class="c-ico">📚</div><div><strong>Research &amp; Academic</strong><span>Content contributions and academic partnerships welcome</span></div></div>
+      </div>
+      <div>
+        <div class="c-form">
+          <div class="f-row">
+            <div class="f-grp"><label>First Name</label><input type="text" placeholder="Jane"></div>
+            <div class="f-grp"><label>Last Name</label><input type="text" placeholder="Smith"></div>
+          </div>
+          <div class="f-grp"><label>Email Address</label><input type="email" placeholder="jane.smith@email.com"></div>
+          <div class="f-grp">
+            <label>I am a...</label>
+            <select>
+              <option value="">Select your background</option>
+              <option>University student</option>
+              <option>Building manager</option>
+              <option>Architect / designer</option>
+              <option>Property developer</option>
+              <option>Sustainability consultant</option>
+              <option>Academic / researcher</option>
+              <option>General public</option>
+            </select>
+          </div>
+          <div class="f-grp"><label>Your Message</label><textarea placeholder="Tell us what you'd like to know..."></textarea></div>
+          <div class="f-ok" id="f-ok">✓ Thank you — your message has been received. We will be in touch shortly.</div>
+          <button class="f-sub" onclick="submitForm()">Send Message</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="f-logo">NexBuild</div>
+  <p>An independent educational &amp; research platform on Smart Construction &amp; Sustainable Buildings</p>
+  <div class="f-links">
+    <a href="#about">About</a><a href="#smart">Technologies</a><a href="#sustainable">Sustainability</a>
+    <a href="#cases">Case Studies</a><a href="#news">News</a><a href="#insights">Insights</a>
+    <a href="#references">References</a><a href="#contact">Contact</a>
+  </div>
+  <hr class="fd">
+  <p>© 2026 ConstructIQ Educational Platform · Content for educational purposes only · Images: Unsplash (open licence) · GenAI used for proofreading assistance only</p>
+  <p class="f-credit">Developed by <strong>Lachlan Murray</strong> &nbsp;·&nbsp; 16017 Property Futures &nbsp;·&nbsp; University of Technology Sydney &nbsp;·&nbsp; Autumn 2026</p>
+</footer>
+
+<script>
+// READING PROGRESS
+window.addEventListener('scroll',()=>{
+  const s=window.scrollY,h=document.documentElement.scrollHeight-window.innerHeight;
+  document.getElementById('rp').style.width=(s/h*100)+'%';
+});
+
+// SCROLL REVEAL
+const ro=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('vis')}),{threshold:.1});
+document.querySelectorAll('.rv').forEach(el=>ro.observe(el));
+
+// MOBILE NAV
+function toggleMob(){document.getElementById('mob').classList.toggle('open')}
+function closeMob(){document.getElementById('mob').classList.remove('open')}
+
+// ACCORDION — smart construction
+function toggleAcc(hd){
+  const item=hd.closest('.acc-item');
+  const isOpen=item.classList.contains('open');
+  document.querySelectorAll('.acc-item').forEach(i=>{
+    i.classList.remove('open');
+    i.querySelector('.acc-body').classList.remove('open');
+  });
+  if(!isOpen){
+    item.classList.add('open');
+    item.querySelector('.acc-body').classList.add('open');
+    const img=item.dataset.img,cap=item.dataset.cap,sub=item.dataset.sub;
+    if(img){
+      const el=document.getElementById('tech-img');
+      el.style.opacity='0';
+      setTimeout(()=>{el.src=img;el.style.opacity='1'},220);
+      document.getElementById('tc-title').textContent=cap||'';
+      document.getElementById('tc-sub').textContent=sub||'';
+    }
+  }
+}
+document.getElementById('tech-img').style.transition='opacity .22s ease';
+
+// RATING TOOLS
+function switchR(id,btn){
+  document.querySelectorAll('.r-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.r-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('r-'+id).classList.add('active');
+  btn.classList.add('active');
+}
+
+// NEWS INTERACTIVE - clicking any item makes it the featured story
+const nfImg=document.getElementById('nf-img');
+nfImg.style.transition='opacity .3s ease';
+function selectNews(el){
+  document.querySelectorAll('.news-item').forEach(i=>i.classList.remove('active'));
+  el.classList.add('active');
+  nfImg.style.opacity='0';
+  setTimeout(()=>{
+    nfImg.src=el.dataset.img;
+    nfImg.alt=el.dataset.title;
+    nfImg.style.opacity='1';
+  },220);
+  document.getElementById('nf-chip').textContent=el.dataset.chip;
+  document.getElementById('nf-title').textContent=el.dataset.title;
+  document.getElementById('nf-desc').textContent=el.dataset.desc;
+  document.getElementById('nf-date').textContent=el.dataset.date;
+}
+
+// QUIZ
+const Qs=[
+  {q:"Which Australian green building certification scheme assesses actual operational performance based on verified utility bills, rather than design intent?",opts:["Green Star","NABERS","LEED","BREEAM"],c:1,exp:"NABERS measures real operational performance using verified utility bills — distinguishing it from design-stage tools like Green Star."},
+  {q:"What does BIM stand for in the context of construction technology?",opts:["Building Integrated Management","Built Infrastructure Modelling","Building Information Modelling","Building Interface Method"],c:2,exp:"BIM stands for Building Information Modelling — a digital process enabling collaboration across a building's entire lifecycle."},
+  {q:"Approximately what percentage of global CO₂ emissions come from buildings and construction?",opts:["15%","25%","39%","52%"],c:2,exp:"Buildings and construction together account for approximately 39% of global CO₂ emissions, spanning both operational energy use and embodied carbon."},
+  {q:"Which best describes a 'digital twin' in the context of smart buildings?",opts:["A backup copy of building documentation","A real-time virtual replica fed with sensor data","A duplicate building used for testing","An AI model trained on building layouts"],c:1,exp:"A digital twin is a real-time virtual replica of a physical asset, continuously fed with sensor data to allow simulation and predictive management."},
+  {q:"The WELL Building Standard primarily focuses on which aspect of building performance?",opts:["Energy efficiency and carbon reduction","Water consumption management","Human health and occupant wellbeing","Embodied carbon in materials"],c:2,exp:"The WELL Building Standard assesses buildings specifically on how they support the health and wellbeing of their occupants across 10 defined concepts."},
+  {q:"In circular economy terms, what is the primary purpose of a 'material passport' for a building?",opts:["To certify minimum material quality","To document content so components can be recovered at end of life","To record the origin of imported materials","To provide warranty documentation"],c:1,exp:"A material passport records the identity, value, and composition of materials so they can be recovered, reused, or recycled at end of life."}
+];
+let qC=0,qS=0,qD=false;
+function loadQ(){
+  const q=Qs[qC];
+  document.getElementById('q-text').textContent=(qC+1)+'. '+q.q;
+  const el=document.getElementById('q-opts');el.innerHTML='';
+  ['A','B','C','D'].forEach((l,i)=>{
+    const d=document.createElement('div');d.className='q-opt';
+    d.innerHTML='<span class="q-letter">'+l+'</span><span>'+q.opts[i]+'</span>';
+    d.onclick=()=>ansQ(i);el.appendChild(d);
+  });
+  document.getElementById('q-prog').textContent='Question '+(qC+1)+' of '+Qs.length;
+  document.getElementById('q-fb').className='q-fb';
+  document.getElementById('q-fb').textContent='';
+  document.getElementById('q-next').className='q-next';
+  qD=false;
+}
+function ansQ(i){
+  if(qD)return;qD=true;
+  const q=Qs[qC];
+  document.querySelectorAll('.q-opt').forEach((o,idx)=>{
+    if(idx===q.c)o.classList.add('correct');
+    else if(idx===i)o.classList.add('wrong');
+    o.style.pointerEvents='none';
+  });
+  const fb=document.getElementById('q-fb');
+  if(i===q.c){qS++;fb.className='q-fb ok show';fb.textContent='✓ Correct! '+q.exp;}
+  else{fb.className='q-fb no show';fb.textContent='✗ Not quite. '+q.exp;}
+  const nb=document.getElementById('q-next');nb.className='q-next show';
+  if(qC===Qs.length-1)nb.textContent='See My Results →';
+}
+function nextQ(){
+  qC++;
+  if(qC>=Qs.length){
+    document.getElementById('quiz-main').style.display='none';
+    document.getElementById('q-score').classList.add('show');
+    document.getElementById('q-sn').textContent=qS+'/'+Qs.length;
+    const msgs=['Keep studying — revisit the topics above!','Good effort — review any you missed.','Solid understanding of the core concepts!','Great work — strong grasp of the material!','Excellent — outstanding knowledge!','Perfect score! Truly exceptional work.'];
+    document.getElementById('q-sm').textContent=msgs[Math.min(qS,msgs.length-1)];
+  }else loadQ();
+}
+function restartQ(){
+  qC=0;qS=0;qD=false;
+  document.getElementById('quiz-main').style.display='block';
+  document.getElementById('q-score').classList.remove('show');
+  loadQ();
+}
+loadQ();
+
+// CONTACT FORM
+function submitForm(){
+  document.getElementById('f-ok').classList.add('show');
+  const b=document.querySelector('.f-sub');
+  b.disabled=true;b.textContent='Message Sent ✓';b.style.background='#27543c';
+}
+</script>
+</body>
+</html>
